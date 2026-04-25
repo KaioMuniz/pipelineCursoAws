@@ -38,14 +38,14 @@ jobs:
 
       - name: Configurar Elastic Beanstalk
         run: |
-          eb init minha-api \
+          eb init Minha-api-env \
             --platform node.js \
             --region us-east-2
 
       - name: Selecionar ambiente
         run: |
-          eb use minha-api-env
+          eb use Minha-api-env
 
       - name: Fazer deploy no Elastic Beanstalk
         run: |
-          eb deploy minha-api-env
+          eb deploy Minha-api-env
