@@ -28,7 +28,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACESS_KEY }}
           aws-region: us-east-2
 
       - name: Instalar EB CLI
@@ -38,7 +38,7 @@ jobs:
 
       - name: Configurar Elastic Beanstalk
         run: |
-          eb init Minha-api-env \
+          eb init minha-api \
             --platform node.js \
             --region us-east-2
 
@@ -48,4 +48,4 @@ jobs:
 
       - name: Fazer deploy no Elastic Beanstalk
         run: |
-          eb deploy Minha-api-env
+          eb deploy minha-api-env
